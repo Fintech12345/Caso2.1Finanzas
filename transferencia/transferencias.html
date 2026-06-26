@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caso 2.1 — Transferencias</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <header>
+    <div class="logo">SistemaCasos <span>/ Transferencias</span></div>
+    <nav>
+      <a href="/transferencia/transferencias.html" class="nav-btn active">💸 Caso 2.1 <span class="badge">Transferencia</span></a>
+      <a href="/gimnasio/gimnasio.html" class="nav-btn">🏋️ Caso 2.2 <span class="badge">Gimnasio</span></a>
+      <a href="/avisos/avisos.html" class="nav-btn">📦 Caso 2.3 <span class="badge">Stock</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="case-panel active" id="caso21">
+      <div class="panel-header">
+        <h2>Caso 2.1 — Transferencia de Dinero</h2>
+        <p>El usuario ingresa un alias destino y un monto. El sistema valida el alias y el saldo disponible antes de ejecutar la transferencia.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>🔁 Nueva Transferencia</h3>
+          <div class="field">
+            <label>Alias de origen (quién transfiere)</label>
+            <select id="t-origen">
+              <option value="">Seleccionar usuario...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Saldo disponible</label>
+            <input type="text" id="t-saldo" readonly placeholder="—" style="color: var(--accent-green);">
+          </div>
+          <div class="field">
+            <label>Alias destino</label>
+            <input type="text" id="t-destino" placeholder="ej: carlos99" autocomplete="off">
+          </div>
+          <div class="field">
+            <label>Monto a transferir ($)</label>
+            <input type="number" id="t-monto" placeholder="ej: 500" min="1">
+          </div>
+          <button class="btn btn-primary" onclick="hacerTransferencia()">⚡ Transferir ahora</button>
+          <div class="result-box" id="t-result"></div>
+        </div>
+
+        <div class="card">
+          <h3>👥 Usuarios del sistema</h3>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:1rem;">Clic en un usuario para autocompletar el alias destino</p>
+          <div class="user-chips" id="user-chips-t">
+            <span style="color:var(--text-dim); font-size:0.82rem;">Cargando...</span>
+          </div>
+          <hr class="divider">
+          <h3 style="margin-top:0;">📋 Capas del caso</h3>
+          <div style="font-size:0.8rem; color:var(--text-muted); line-height:1.8;">
+            <b style="color:var(--text);">1. Capa de Interfaz</b><br>Alias + monto de transferencia<br><br>
+            <b style="color:var(--text);">2. Capa Lógica</b><br>Valida alias existente y saldo disponible<br><br>
+            <b style="color:var(--text);">3. Capa de Persistencia</b><br>Resta saldo origen, suma saldo destino<br><br>
+            <b style="color:var(--text);">4. Retorno</b><br>Transacción realizada / denegada
+          </div>
+        </div>
+      </div>
+
+      <div class="full-col card">
+        <h3>📜 Historial de transferencias</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Origen</th>
+                <th>Destino</th>
+                <th>Monto</th>
+                <th>Estado</th>
+                <th>Mensaje</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody id="t-historial">
+              <tr><td colspan="7" style="color:var(--text-dim);text-align:center;padding:2rem;">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn btn-ghost" style="margin-top:1rem;" onclick="cargarHistorialTransferencias()">🔄 Actualizar</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="js/transferencias.js"></script>
+</body>
+</html>
